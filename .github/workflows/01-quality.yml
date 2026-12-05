@@ -32,6 +32,11 @@ jobs:
           echo "Checking Python code with Ruff..."
           ruff check src tests
 
+      - name: Check code formatting with Ruff
+        run: |
+          echo "Checking Python formatting..."
+          python -m ruff format --check src tests
+
       - name: Run automated tests
         run: |
           echo "Running DataGuard automated tests..."
