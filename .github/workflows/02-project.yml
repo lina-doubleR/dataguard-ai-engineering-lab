@@ -1,0 +1,60 @@
+
+name: Project CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  analyze-csv:
+    name: Run DataGuard analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install DataGuard
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Create sample CSV
+        run: |
+          mkdir -p data reports
+          cat > data/ci-sample.csv << 'EOF'
+          name,email,age
+          Alice,alice@example.com,28
+          Bob,invalid-email,35
+          Charlie,charlie@example.com,17
+          EOF
+
+      - name: Run DataGuard analysis
+        run: |
+          dataguard data/ci-sample.csv \
+            --output reports/report.html \
+            --json reports/analysis-results.json
+
+      - name: Verify generated reports
+        run: |
+          test -s reports/report.html
+          test -s reports/analysis-results.json
+          python -c "import json; d=json.load(open('reports/analysis-results.json')); assert 'total_rows' in d; assert 'total_issues' in d; print('Report validation passed')"
+
+      - name: Upload analysis reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataguard-analysis-reports
+          path: |
+            reports/report.html
+            reports/analysis-results.json
+          if-no-files-found: error
