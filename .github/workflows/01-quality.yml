@@ -1,0 +1,43 @@
+
+name: Quality CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Python quality checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Check code with Ruff
+        run: |
+          echo "Checking Python code with Ruff..."
+          ruff check src tests
+
+      - name: Run automated tests
+        run: |
+          echo "Running DataGuard automated tests..."
+          pytest -v --cov=dataguard --cov-report=term-missing
+
+      - name: Check types with MyPy
+        run: |
+          echo "Checking Python types..."
+          mypy src/dataguard
