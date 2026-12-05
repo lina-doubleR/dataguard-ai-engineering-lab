@@ -41,7 +41,7 @@ DataGuard — приложение на Python для автоматическо
 
 **Запуски Quality CI:**
 
-https://github.com/lina-doubleR/dataguard-ai-engineering-lab/actions/workflows/01-quality.yml
+[Ссылка на успешный запуск](https://github.com/lina-doubleR/dataguard-ai-engineering-lab/actions/runs/47529091163)
 
 ## Project CI — проверка работы приложения
 
@@ -60,7 +60,7 @@ https://github.com/lina-doubleR/dataguard-ai-engineering-lab/actions/workflows/0
 
 **Запуски Project CI:**
 
-https://github.com/lina-doubleR/dataguard-ai-engineering-lab/actions/workflows/02-project.yml
+[Ссылка на успешный запуск](https://github.com/lina-doubleR/dataguard-ai-engineering-lab/actions/runs/47529091205)
 
 ## Результаты выполнения
 
