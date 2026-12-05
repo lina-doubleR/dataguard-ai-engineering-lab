@@ -1,4 +1,3 @@
-
 """HTML report generator for DataGuard."""
 
 import html
@@ -19,16 +18,12 @@ def generate_html_report(
     status_class = "success" if status == "PASS" else "warning"
 
     missing_rows = "".join(
-        f"<tr><td>{html.escape(column)}</td>"
-        f"<td>{count}</td></tr>"
+        f"<tr><td>{html.escape(column)}</td><td>{count}</td></tr>"
         for column, count in analysis["missing_values"].items()
     )
 
     email_rows = "".join(
-        "<tr>"
-        f"<td>{item['row']}</td>"
-        f"<td>{html.escape(item['value'])}</td>"
-        "</tr>"
+        f"<tr><td>{item['row']}</td><td>{html.escape(item['value'])}</td></tr>"
         for item in analysis["invalid_emails"]
     )
 
@@ -51,9 +46,7 @@ def generate_html_report(
         missing_rows = '<tr><td colspan="2">No columns found</td></tr>'
 
     file_name = html.escape(analysis["file_name"])
-    columns = ", ".join(
-        html.escape(column) for column in analysis["columns"]
-    )
+    columns = ", ".join(html.escape(column) for column in analysis["columns"])
 
     document = f"""<!DOCTYPE html>
 <html lang="en">

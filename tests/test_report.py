@@ -1,4 +1,3 @@
-
 """Tests for DataGuard HTML report generation."""
 
 from dataguard.analyzer import analyze_csv
@@ -8,9 +7,7 @@ from dataguard.report import generate_html_report
 def test_generate_html_report(tmp_path):
     csv_file = tmp_path / "sample.csv"
     csv_file.write_text(
-        "name,age,email\n"
-        "Alex,20,alex@mail.com\n"
-        "John,200,invalid-email\n",
+        "name,age,email\nAlex,20,alex@mail.com\nJohn,200,invalid-email\n",
         encoding="utf-8",
     )
 
@@ -34,8 +31,7 @@ def test_generate_html_report(tmp_path):
 def test_report_escapes_html_content(tmp_path):
     csv_file = tmp_path / "unsafe.csv"
     csv_file.write_text(
-        "name,age,email\n"
-        "Alex,20,<script>alert(1)</script>\n",
+        "name,age,email\nAlex,20,<script>alert(1)</script>\n",
         encoding="utf-8",
     )
 

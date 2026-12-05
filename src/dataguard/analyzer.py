@@ -35,8 +35,7 @@ def analyze_csv(file_path: str | Path) -> dict[str, Any]:
         raise ValueError("CSV file has no columns")
 
     missing_values = {
-        str(column): int(df[column].isna().sum())
-        for column in df.columns
+        str(column): int(df[column].isna().sum()) for column in df.columns
     }
 
     duplicate_rows = int(df.duplicated().sum())
@@ -45,10 +44,12 @@ def analyze_csv(file_path: str | Path) -> dict[str, Any]:
     if "email" in df.columns:
         for row_number, value in enumerate(df["email"], start=2):
             if not is_missing(value) and not is_valid_email(value):
-                invalid_emails.append({
-                    "row": row_number,
-                    "value": str(value),
-                })
+                invalid_emails.append(
+                    {
+                        "row": row_number,
+                        "value": str(value),
+                    }
+                )
 
     age_issues = []
     if "age" in df.columns:
@@ -56,20 +57,17 @@ def analyze_csv(file_path: str | Path) -> dict[str, Any]:
             errors = validate_age(value)
 
             if errors:
-                age_issues.append({
-                    "row": row_number,
-                    "value": None if is_missing(value) else str(value),
-                    "errors": errors,
-                })
+                age_issues.append(
+                    {
+                        "row": row_number,
+                        "value": None if is_missing(value) else str(value),
+                        "errors": errors,
+                    }
+                )
 
     missing_total = sum(missing_values.values())
 
-    issue_count = (
-        missing_total
-        + duplicate_rows
-        + len(invalid_emails)
-        + len(age_issues)
-    )
+    issue_count = missing_total + duplicate_rows + len(invalid_emails) + len(age_issues)
 
     return {
         "file_name": path.name,

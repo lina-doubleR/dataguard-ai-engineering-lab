@@ -1,4 +1,3 @@
-
 """Tests for DataGuard CSV analyzer."""
 
 import pytest

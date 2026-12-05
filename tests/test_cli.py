@@ -1,4 +1,3 @@
-
 """Tests for the DataGuard command-line interface."""
 
 import json
@@ -60,9 +59,7 @@ def test_main_success(tmp_path, monkeypatch, capsys):
 
     assert json_file.exists()
 
-    saved_results = json.loads(
-        json_file.read_text(encoding="utf-8")
-    )
+    saved_results = json.loads(json_file.read_text(encoding="utf-8"))
 
     assert saved_results == results
 

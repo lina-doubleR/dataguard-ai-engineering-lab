@@ -1,4 +1,3 @@
-
 """Validation rules for DataGuard."""
 
 import re
