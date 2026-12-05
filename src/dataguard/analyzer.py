@@ -1,4 +1,3 @@
-
 """CSV data analysis engine for DataGuard."""
 
 from pathlib import Path
@@ -44,21 +43,21 @@ def analyze_csv(file_path: str | Path) -> dict[str, Any]:
 
     invalid_emails = []
     if "email" in df.columns:
-        for index, value in df["email"].items():
+        for row_number, value in enumerate(df["email"], start=2):
             if not is_missing(value) and not is_valid_email(value):
                 invalid_emails.append({
-                    "row": int(index) + 2,
+                    "row": row_number,
                     "value": str(value),
                 })
 
     age_issues = []
     if "age" in df.columns:
-        for index, value in df["age"].items():
+        for row_number, value in enumerate(df["age"], start=2):
             errors = validate_age(value)
 
             if errors:
                 age_issues.append({
-                    "row": int(index) + 2,
+                    "row": row_number,
                     "value": None if is_missing(value) else str(value),
                     "errors": errors,
                 })
