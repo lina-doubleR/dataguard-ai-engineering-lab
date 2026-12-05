@@ -1,0 +1,8 @@
+name,age,email,city
+Alex,20,alex@mail.com,Berlin
+Maria,,maria@mail.com,Munich
+John,200,invalid-email,Hamburg
+Anna,25,anna@mail.com,Berlin
+Alex,20,alex@mail.com,Berlin
+Peter,-5,peter@mail.com,Cologne
+Kate,30,,Frankfurt
